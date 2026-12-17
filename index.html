@@ -1,114 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dennis Koech | Personal Blog</title>
-    <meta name="description" content="Personal website and blog of Dennis Koech, a software developer and designer.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search three short notes about JavaScript, form feedback and SQLite. A local preview of Dennis’s personal blog.">
+  <title>Web development notes · Dennis</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
 </head>
 <body>
-    <div id="app">
-        <!-- Background elements -->
-        <div class="bg-gradient-1"></div>
-        <div class="bg-gradient-2"></div>
-        
-        <nav class="navbar">
-            <div class="logo">DK.</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#blog">Blog</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <main>
-            <section id="home" class="hero">
-                <div class="hero-content">
-                    <h1 class="hero-title">Crafting <span class="text-gradient">Digital</span> Experiences.</h1>
-                    <p class="hero-subtitle">Hi, I'm Dennis. I build modern, interactive, and beautiful web applications.</p>
-                    <div class="hero-actions">
-                        <a href="#blog" class="btn btn-primary">Read My Blog</a>
-                        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-                    </div>
-                </div>
-                <div class="hero-image-container">
-                    <img src="./assets/profile.png" alt="Dennis Koech" class="profile-image">
-                    <div class="glass-card floating-card-1">
-                        <span class="icon">✨</span> Creative UI
-                    </div>
-                    <div class="glass-card floating-card-2">
-                        <span class="icon">⚡</span> Performance
-                    </div>
-                </div>
-            </section>
-
-            <section id="blog" class="blog-section">
-                <div class="section-header">
-                    <h2>Latest <span class="text-gradient">Writings</span></h2>
-                    <p>Thoughts on engineering, design, and life.</p>
-                </div>
-                
-                <div class="blog-grid">
-                    <article class="blog-card">
-                        <div class="blog-image">
-                            <img src="./assets/blog_cover.png" alt="Blog cover">
-                        </div>
-                        <div class="blog-content">
-                            <div class="blog-meta">
-                                <span class="tag">Design</span>
-                                <span class="date">Oct 24, 2023</span>
-                            </div>
-                            <h3>The Power of Micro-Animations in Modern Web</h3>
-                            <p>Explore how subtle movements can drastically improve user experience and bring your interfaces to life.</p>
-                            <a href="#" class="read-more">Read Article →</a>
-                        </div>
-                    </article>
-
-                    <article class="blog-card">
-                        <div class="blog-image">
-                            <div class="placeholder-img bg-gradient-alt"></div>
-                        </div>
-                        <div class="blog-content">
-                            <div class="blog-meta">
-                                <span class="tag">Engineering</span>
-                                <span class="date">Oct 12, 2023</span>
-                            </div>
-                            <h3>Architecting Scalable Frontend Applications</h3>
-                            <p>A deep dive into state management, module federation, and maintaining a clean architecture as your app grows.</p>
-                            <a href="#" class="read-more">Read Article →</a>
-                        </div>
-                    </article>
-                    
-                    <article class="blog-card">
-                        <div class="blog-image">
-                            <div class="placeholder-img bg-gradient-dark"></div>
-                        </div>
-                        <div class="blog-content">
-                            <div class="blog-meta">
-                                <span class="tag">Productivity</span>
-                                <span class="date">Sep 28, 2023</span>
-                            </div>
-                            <h3>My Developer Workspace Setup</h3>
-                            <p>The tools, themes, and physical gear I use daily to maximize flow state and minimize distractions.</p>
-                            <a href="#" class="read-more">Read Article →</a>
-                        </div>
-                    </article>
-                </div>
-            </section>
-        </main>
-        
-        <footer>
-            <div class="footer-content">
-                <div class="logo">DK.</div>
-                <p>&copy; 2024 Dennis Koech. All rights reserved.</p>
-            </div>
-        </footer>
+  <header>
+    <a class="wordmark" href="https://github.com/denyskoech"><span aria-hidden="true">d.</span> Dennis</a>
+    <a class="source" href="https://github.com/denyskoech/personal-blog/tree/main/next-app">Next.js source ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="label">Personal blog &nbsp; / &nbsp; Offline preview</p>
+      <h1>Web development notes</h1>
+      <p>I’m Dennis, a self-taught web developer learning JavaScript. These three short notes follow a keypress, a search and a form submission through the code.</p>
     </div>
-    <script src="main.js"></script>
+
+    <form role="search" hidden>
+      <label for="query">Search notes</label>
+      <div class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="10" cy="10" r="7"></circle>
+          <path d="M15 15l6 6"></path>
+        </svg>
+        <input id="query" type="search" placeholder="Try “keyboard” or “SQLite”" autocomplete="off">
+        <button type="reset">Clear</button>
+      </div>
+      <p role="status" id="results"></p>
+    </form>
+
+    <div class="notes">
+      <article>
+        <div class="label"><span>01</span> Testing</div>
+        <div>
+          <h2>When a contact form loses its connection</h2>
+          <p>Imagine writing a message, pressing send and seeing a blank form. Did the message go through? A missing response leaves that question open.</p>
+          <details>
+            <summary>How to test a retry</summary>
+            <p>Make a test request fail, then check that the form keeps its draft. On the second attempt, return a successful response. Only then should the fields clear. This avoids typing the same message twice.</p>
+            <a href="https://github.com/denyskoech/personal-blog/blob/main/next-app/src/app/contact/page.js">See the contact form ↗</a>
+          </details>
+        </div>
+      </article>
+      <article>
+        <div class="label"><span>02</span> SQLite</div>
+        <div>
+          <h2>Following a search through the blog</h2>
+          <p>Search for “keyboard” here. Two notes match. In the full blog the form also puts the term in the URL, so reloading the page restores the search.</p>
+          <details>
+            <summary>Where the results come from</summary>
+            <p>This preview filters text in your browser. The Next.js app passes the term separately from its SQL statement. SQLite looks in the title and body, then React renders the results.</p>
+            <a href="https://github.com/denyskoech/personal-blog/blob/main/next-app/src/app/blog/page.js">Trace the search page ↗</a>
+          </details>
+        </div>
+      </article>
+      <article>
+        <div class="label"><span>03</span> JavaScript</div>
+        <div>
+          <h2>What happens when a key plays a sound?</h2>
+          <p>In the keyboard drum kit exercise, each key maps to a sound and a pad. Hit a key twice quickly and the second beat should start immediately.</p>
+          <details>
+            <summary>How the pad resets</summary>
+            <p>The keydown handler resets the audio position before playback and adds a class to the pad. When the transform transition finishes, a second handler removes that class.</p>
+            <a href="https://github.com/denyskoech/30-Day-JS/blob/master/Drumkit%2001/script.js">Read the drum kit code ↗</a>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <p>Local search demo for an AI-generated learning project.</p>
+    <a href="https://github.com/denyskoech">GitHub profile ↗</a>
+  </footer>
 </body>
 </html>

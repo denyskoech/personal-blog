@@ -30,7 +30,7 @@ export default async function BlogPost({ params }) {
         <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span className="text-small" style={{ color: 'var(--text-secondary)' }}>By</span>
-            <span className="text-small mono" style={{ color: 'var(--text-primary)' }}>Dennis Koech</span>
+            <span className="text-small mono" style={{ color: 'var(--text-primary)' }}>Dennis</span>
           </div>
           <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--border-subtle)' }}></div>
           <span className="tag">{post.tag || 'General'}</span>
