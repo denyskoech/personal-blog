@@ -1,18 +1,10 @@
 import { NextResponse } from 'next/server';
 import { openDb } from '@/lib/db';
+import { searchPosts } from '@/lib/search.mjs';
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get('q');
-
-  const db = await openDb();
-  let posts;
-  if (q) {
-    posts = await db.all('SELECT * FROM posts WHERE title LIKE ? OR content LIKE ? ORDER BY id DESC', [`%${q}%`, `%${q}%`]);
-  } else {
-    posts = await db.all('SELECT * FROM posts ORDER BY id DESC');
-  }
-
+  const posts = await searchPosts(await openDb(), searchParams.get('q'));
   return NextResponse.json(posts);
 }
 

@@ -6,7 +6,7 @@
   --bg-secondary: #0a0a0a;
   --bg-elevated: #111111;
   --text-primary: #ededed;
-  --text-secondary: #888888;
+  --text-secondary: #a4a4ab;
   --text-inverse: #000000;
   --border-subtle: #222222;
   --border-hover: #444444;
@@ -203,7 +203,7 @@ input:focus, textarea:focus {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -330,3 +330,34 @@ footer {
     print-color-adjust: exact !important;
   }
 }
+
+.portfolio { max-width: 760px; margin-inline: auto; overflow-wrap: anywhere; }
+.portfolio :is(h1, h2, h3, p) { margin-bottom: 0.9rem; }
+.portfolio > h2:not(:first-child) { margin-top: 2.5rem; }
+.portfolio .text-body { line-height: 1.75; max-width: 65ch; }
+.portfolio .text-hero { margin-bottom: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 1.5rem; }
+.source-link { text-decoration: underline; text-underline-offset: 0.22em; }
+.source-link:hover { color: #bfbfff; }
+:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #bfbfff; outline-offset: 3px; }
+@media (max-width: 520px) {
+  .container { padding-inline: 1rem; }
+  .nav-links { gap: 0.75rem 1rem; }
+  .card { padding: 1.15rem; }
+}
+@media print {
+  .portfolio, .portfolio * { color: black; }
+  .portfolio .no-print { display: none; }
+}
+
+.contact-form fieldset { display: grid; gap: 0.6rem; min-width: 0; border: 0; }
+.contact-form label { font-weight: 500; }
+.contact-form input, .contact-form textarea { margin-bottom: 0.75rem; border-color: #67676d; }
+.contact-form textarea { resize: vertical; }
+.contact-form [role="alert"] { color: #ffb0ac; margin: 1rem 0 0; }
+.contact-form [role="status"]:not(:empty) { margin-top: 1rem; }
+
+.note-search { margin-bottom: 2rem; }
+.note-search .actions { margin-top: 0.6rem; }
+.note-search input { flex: 1 1 14rem; min-width: 0; border-color: #67676d; }
+.note-list { display: grid; gap: 1rem; }
